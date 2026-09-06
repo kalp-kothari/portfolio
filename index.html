@@ -231,13 +231,21 @@
           </article>
           <article class="project">
             <div>
-              <h3>NSCC Quiz Platform</h3>
-              <p>My first web development experiment, built during first-year recruitment. A quiz platform featuring user signup, login, and interactive quizzes.</p>
-              <div class="tag">HTML · CSS · JavaScript</div>
+              <h3>CodeMerge V2.0 — Submission Portal</h3>
+              <p>Full-stack hackathon submission platform independently built while serving as a Co-Organiser of CodeMerge V2.0, featuring secure team verification, cloud uploads, duplicate prevention, deadline enforcement, and admin management.</p>
+              <div class="tag">React • TypeScript • Vite • Tailwind CSS • Node.js • Express • Prisma • PostgreSQL (Supabase) • Supabase Storage • JWT • Vercel • Render.</div>
             </div>
-            <a class="arrow" href="https://nscc-task-livid.vercel.app" target="_blank" rel="noopener" aria-label="Open NSCC Quiz Platform on GitHub">↗</a>
+            <a class="arrow" href="https://code-merge-submission-lyart.vercel.app/" target="_blank" rel="noopener" aria-label="Open deployed website of CodeMerge V2.0 — Submission Portal">↗</a>
           </article>
 		  </a>
+		  <article class="project">
+            <div>
+              <h3>WorkshopSimulator</h3>
+              <p>Full-stack workshop registration platform with OAuth authentication, paid Stripe checkout, automated email confirmations, user dashboards, and admin management.</p>
+              <div class="tag">Next.js • React • TypeScript • Tailwind CSS • Prisma • PostgreSQL (Neon) • Auth.js • Stripe • Resend</div>
+            </div>
+            <a class="arrow" href="https://workshop-simulator.vercel.app" target="_blank" rel="noopener" aria-label="Open Deployed Website of the Workshop Simulator">↗</a>
+          </article>
 		  <article class="project">
             <div>
               <h3>Upcoming!</h3>
@@ -285,7 +293,8 @@
   document.querySelectorAll(".project").forEach((project, index) => {
     const links = [
       "https://codelens0.streamlit.app",
-      "https://nscc-task-livid.vercel.app",
+	  "https://code-merge-submission-lyart.vercel.app",
+      "https://workshop-simulator.vercel.app",
 	  "https://media.tenor.com/yxueLwFC-ZcAAAAi/cat-thinking.gif"
     ];
     project.addEventListener("click", (event) => {
