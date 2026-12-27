@@ -1,6 +1,5 @@
-/* Restrained light/dark palette:
- * Light: Porcelain (#F5F2EA), Champagne (#D6BD8A), Antique Gold (#A88B52), Graphite (#252822)
- * Dark:  Midnight (#101820), Slate Navy (#202B36), Brushed Silver (#B8C0C8), Platinum (#E5E8EA)
+/* Light theme (Image 1 ONLY): #FFFFFF, #E0FFFF, #AFEEEE, #B0E0E6, #ADD8E6 (+ #000000 text)
+ * Dark theme  (Image 2 ONLY): #121212, #FFFFFF, #BB86FC, #3700B3, #03DAC6, #CF6679
  */
 
 :root {
@@ -13,22 +12,25 @@
     color-scheme: light;
   }
 
-  --bg: light-dark(#f5f2ea, #101820);
-  --bg-soft: light-dark(#ede8dc, #18222c);
-  --surface: light-dark(#fbf9f4, #202b36);
-  --ink: light-dark(#252822, #e5e8ea);
-  --ink-2: light-dark(#4e5147, #b8c0c8);
-  --ink-3: light-dark(#6c6f64, #8b97a4);
+  /* Core surfaces — strictly from the two palettes */
+  --bg: light-dark(#ffffff, #121212);
+  --bg-soft: light-dark(#e0ffff, #121212);
+  --surface: light-dark(#e0ffff, #121212);
 
-  /* Metallic accents used sparingly for underlines, active markers, and tiny highlights */
-  --accent: light-dark(#8b6f3b, #b8c0c8);
-  --accent-deep: light-dark(#6c5429, #e5e8ea);
-  --accent-tint: light-dark(rgba(214, 189, 138, 0.24), rgba(184, 192, 200, 0.1));
+  /* Text — strictly #000000 in light mode, #FFFFFF in dark mode */
+  --ink: light-dark(#000000, #ffffff);
+  --ink-2: light-dark(#000000, #ffffff);
+  --ink-3: light-dark(#000000, #ffffff);
 
-  --border: light-dark(rgba(37, 40, 34, 0.12), rgba(229, 232, 234, 0.12));
-  --border-strong: light-dark(rgba(37, 40, 34, 0.24), rgba(229, 232, 234, 0.26));
+  /* Accents & borders — strictly from the two palettes */
+  --accent: light-dark(#add8e6, #bb86fc);
+  --accent-deep: light-dark(#afeeee, #03dac6);
+  --accent-tint: light-dark(#e0ffff, #3700b3);
 
-  /* Typography */
+  --border: light-dark(#b0e0e6, #3700b3);
+  --border-strong: light-dark(#add8e6, #bb86fc);
+
+  /* Default (dark) typography: Fraunces + Instrument Sans */
   --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -39,4 +41,17 @@
   --gutter: clamp(1.25rem, 4vw, 2.75rem);
   --nav-height: 68px;
   --radius: 4px;
+}
+
+/* Light theme typography: airy, clean Outfit + DM Sans */
+@media (prefers-color-scheme: light) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"])) {
+    --font-serif: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  --font-serif: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }

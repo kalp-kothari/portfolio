@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { PROFILE } from '../data/profile';
+import type { PaintDirection } from './ThemeTransition';
 
 const NAV_ITEMS = [
   { href: '#work', label: 'Work' },
@@ -23,11 +24,34 @@ function getRenderedScheme(): Scheme {
   return getSystemScheme();
 }
 
-interface HeaderProps {
-  onBrandSecret?: () => void;
+export function applyThemeScheme(target: Scheme) {
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+  if (!meta) return;
+
+  const system = getSystemScheme();
+  if (target === system) {
+    try {
+      localStorage.removeItem('color-scheme');
+    } catch {
+      // Ignore storage errors
+    }
+    meta.content = 'light dark';
+  } else {
+    try {
+      localStorage.setItem('color-scheme', target);
+    } catch {
+      // Still apply theme even if storage is unavailable
+    }
+    meta.content = target;
+  }
 }
 
-export function Header({ onBrandSecret }: HeaderProps) {
+interface HeaderProps {
+  onBrandSecret?: () => void;
+  onStartThemePaint?: (direction: PaintDirection) => void;
+}
+
+export function Header({ onBrandSecret, onStartThemePaint }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [nameClicks, setNameClicks] = useState(0);
   const [activeSection, setActiveSection] = useState<string>('');
@@ -71,27 +95,13 @@ export function Header({ onBrandSecret }: HeaderProps) {
   }, []);
 
   const toggleTheme = () => {
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
-    if (!meta) return;
-
     const current = getRenderedScheme();
     const target: Scheme = current === 'dark' ? 'light' : 'dark';
-    const system = getSystemScheme();
 
-    if (target === system) {
-      try {
-        localStorage.removeItem('color-scheme');
-      } catch {
-        // Ignore storage errors
-      }
-      meta.content = 'light dark';
+    if (onStartThemePaint) {
+      onStartThemePaint(target === 'dark' ? 'to-dark' : 'to-light');
     } else {
-      try {
-        localStorage.setItem('color-scheme', target);
-      } catch {
-        // Still apply theme even if storage is unavailable
-      }
-      meta.content = target;
+      applyThemeScheme(target);
     }
   };
 

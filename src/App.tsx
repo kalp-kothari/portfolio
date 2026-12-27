@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Header } from './components/Header';
+import { Header, applyThemeScheme } from './components/Header';
 import { Hero } from './components/Hero';
 import { Projects } from './components/Projects';
 import { About } from './components/About';
@@ -11,6 +11,7 @@ import { Footer } from './components/Footer';
 import { AskKkFloat } from './components/AskKkFloat';
 import { EasterEgg } from './components/EasterEgg';
 import { IntroOverlay } from './components/IntroOverlay';
+import { ThemeTransition, type PaintDirection } from './components/ThemeTransition';
 import { useScrollReveal } from './hooks/useScrollReveal';
 
 const FIRST_VISIT_KEY = 'kk-visited-session';
@@ -19,6 +20,7 @@ export function App() {
   const [showIntro, setShowIntro] = useState(false);
   const [introDoneClass, setIntroDoneClass] = useState(false);
   const [easterToast, setEasterToast] = useState<string | null>(null);
+  const [paintDirection, setPaintDirection] = useState<PaintDirection | null>(null);
 
   useScrollReveal();
 
@@ -56,13 +58,33 @@ export function App() {
     setEasterToast(null);
   }, []);
 
+  const handleStartThemePaint = useCallback((direction: PaintDirection) => {
+    setPaintDirection((current) => current ?? direction);
+  }, []);
+
+  const handleApplyTheme = useCallback((target: 'light' | 'dark') => {
+    applyThemeScheme(target);
+  }, []);
+
+  const handlePaintDone = useCallback(() => {
+    setPaintDirection(null);
+  }, []);
+
   return (
     <div className={introDoneClass ? 'is-first-visit' : undefined}>
       {showIntro && <IntroOverlay onDone={handleIntroDone} />}
+      <ThemeTransition
+        active={paintDirection}
+        onApplyTheme={handleApplyTheme}
+        onDone={handlePaintDone}
+      />
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <Header onBrandSecret={handleBrandSecret} />
+      <Header
+        onBrandSecret={handleBrandSecret}
+        onStartThemePaint={handleStartThemePaint}
+      />
       <main id="main-content">
         <Hero />
         <Projects />

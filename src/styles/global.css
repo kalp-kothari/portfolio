@@ -258,20 +258,61 @@ img {
 }
 
 .btn-solid {
-  background-color: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
+  background-color: var(--accent);
+  border-color: var(--border-strong);
+  color: #000000;
 }
 
 .btn-solid:hover {
   background-color: var(--accent-deep);
-  border-color: var(--accent-deep);
-  color: var(--bg);
+  border-color: var(--border-strong);
+  color: #000000;
 }
 
-/* Hero — calm, personal intro */
+/* Hero — calm, personal intro with roughed-up sketch portrait */
 .intro {
-  padding-block: clamp(3.5rem, 8vw, 5.5rem) clamp(2.5rem, 5vw, 3.75rem);
+  padding-block: clamp(3.2rem, 7vw, 5.2rem) clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) auto;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.intro-portrait {
+  margin: 0;
+  width: clamp(190px, 22vw, 250px);
+  padding: 6px;
+  background-color: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  box-shadow: 4px 5px 0 var(--border);
+  transform: rotate(-1.6deg);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-portrait:hover {
+  transform: rotate(0deg);
+}
+
+.intro-portrait img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 2px;
+  filter: contrast(1.06) brightness(0.99);
+}
+
+@media (max-width: 780px) {
+  .intro-grid {
+    grid-template-columns: 1fr;
+  }
+  .intro-portrait {
+    width: 180px;
+    transform: rotate(-1deg);
+  }
 }
 
 .intro-title {

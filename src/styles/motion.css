@@ -607,3 +607,285 @@
   color: var(--ink-3);
   max-width: 54ch;
 }
+
+/* ==========================================================================
+ * Dual-Corner Spilled-Water Wave Theme Transition (~2.65s total)
+ * Two organic waves surge from opposite corners and meet in the center.
+ * ========================================================================== */
+.water-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.water-overlay.is-fading {
+  opacity: 0;
+}
+
+.water-wave,
+.water-sheen {
+  position: absolute;
+  width: 145vmax;
+  height: 145vmax;
+  border-radius: 44% 56% 52% 48% / 49% 43% 57% 51%;
+  will-change: transform;
+}
+
+/* Light -> Dark: top-left & bottom-right waves in #121212 with #BB86FC / #03DAC6 rims */
+.water-overlay--dark {
+  color: #ffffff;
+}
+
+.water-overlay--dark .water-wave {
+  background-color: #121212;
+}
+
+.water-overlay--dark .water-sheen--a {
+  background: radial-gradient(circle, rgba(187, 134, 252, 0.42), rgba(55, 0, 179, 0.25) 60%, transparent 72%);
+}
+
+.water-overlay--dark .water-sheen--b {
+  background: radial-gradient(circle, rgba(3, 218, 198, 0.36), rgba(187, 134, 252, 0.16) 60%, transparent 72%);
+}
+
+.water-overlay--dark .water-wave--a,
+.water-overlay--dark .water-sheen--a {
+  top: -72.5vmax;
+  left: -72.5vmax;
+}
+
+.water-overlay--dark .water-wave--b,
+.water-overlay--dark .water-sheen--b {
+  bottom: -72.5vmax;
+  right: -72.5vmax;
+}
+
+/* Dark -> Light: bottom-left & top-right waves in #FFFFFF with #E0FFFF / #AFEEEE rims */
+.water-overlay--light {
+  color: #000000;
+}
+
+.water-overlay--light .water-wave {
+  background: radial-gradient(circle at center, #ffffff 55%, #e0ffff 88%, #afeeee 100%);
+}
+
+.water-overlay--light .water-sheen--a {
+  background: radial-gradient(circle, rgba(175, 238, 238, 0.65), rgba(176, 224, 230, 0.3) 62%, transparent 74%);
+}
+
+.water-overlay--light .water-sheen--b {
+  background: radial-gradient(circle, rgba(173, 216, 230, 0.6), rgba(224, 255, 255, 0.28) 62%, transparent 74%);
+}
+
+.water-overlay--light .water-wave--a,
+.water-overlay--light .water-sheen--a {
+  bottom: -72.5vmax;
+  left: -72.5vmax;
+}
+
+.water-overlay--light .water-wave--b,
+.water-overlay--light .water-sheen--b {
+  top: -72.5vmax;
+  right: -72.5vmax;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .water-sheen--a {
+    transform: scale(0) rotate(-18deg);
+    animation: kk-water-spread 960ms cubic-bezier(0.22, 0.88, 0.28, 1) forwards;
+  }
+  .water-wave--a {
+    transform: scale(0) rotate(-12deg);
+    animation: kk-water-spread 960ms cubic-bezier(0.22, 0.88, 0.28, 1) 75ms forwards;
+  }
+  .water-sheen--b {
+    transform: scale(0) rotate(22deg);
+    animation: kk-water-spread-b 980ms cubic-bezier(0.22, 0.88, 0.28, 1) 40ms forwards;
+  }
+  .water-wave--b {
+    transform: scale(0) rotate(16deg);
+    animation: kk-water-spread-b 980ms cubic-bezier(0.22, 0.88, 0.28, 1) 110ms forwards;
+  }
+
+  .paint-message {
+    position: relative;
+    z-index: 3;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: kk-paint-text 580ms cubic-bezier(0.22, 1, 0.36, 1) 620ms forwards;
+  }
+}
+
+@keyframes kk-water-spread {
+  0% {
+    transform: scale(0) rotate(-14deg);
+  }
+  68% {
+    transform: scale(1.06) rotate(4deg);
+  }
+  100% {
+    transform: scale(1.38) rotate(8deg);
+  }
+}
+
+@keyframes kk-water-spread-b {
+  0% {
+    transform: scale(0) rotate(18deg);
+  }
+  68% {
+    transform: scale(1.08) rotate(-3deg);
+  }
+  100% {
+    transform: scale(1.38) rotate(-7deg);
+  }
+}
+
+@keyframes kk-paint-text {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.paint-message {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.42rem;
+  text-align: center;
+  padding-inline: 1.5rem;
+}
+
+.paint-line {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 3.4vw, 2.15rem);
+  letter-spacing: -0.015em;
+}
+
+.paint-sub {
+  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.86rem;
+  letter-spacing: 0.025em;
+  opacity: 0.82;
+}
+
+.water-overlay--dark .paint-sub {
+  color: #bb86fc;
+  opacity: 0.95;
+}
+
+.water-overlay--light .paint-sub {
+  color: #000000;
+  opacity: 0.72;
+}
+
+/* ==========================================================================
+ * Expressive Opposite Typography for Theme Waves (locked during swap)
+ *  - light -> dark: warm affectionate cursive (Caveat / Fraunces italic)
+ *  - dark -> light: stark loud uppercase (Outfit 700)
+ * ========================================================================== */
+.water-overlay--dark .paint-line {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.water-overlay--dark .paint-sub {
+  font-family: 'Caveat', cursive;
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.water-overlay--light .paint-line {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.water-overlay--light .paint-sub {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+ * Hero Portrait Tap Easter Egg (10 taps = shake, 15 = violent, 20 = swap)
+ * ========================================================================== */
+.intro-portrait-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-portrait.is-shaking-hard {
+    animation: kk-portrait-shake-hard 280ms linear infinite;
+  }
+
+  .intro-portrait.is-shaking-violent {
+    animation: kk-portrait-shake-violent 140ms linear infinite;
+  }
+}
+
+@keyframes kk-portrait-shake-hard {
+  0%,
+  100% {
+    transform: rotate(-1.6deg) translate(0, 0);
+  }
+  20% {
+    transform: rotate(1.8deg) translate(-4px, 2px);
+  }
+  40% {
+    transform: rotate(-3.4deg) translate(4px, -2px);
+  }
+  60% {
+    transform: rotate(2.1deg) translate(-3px, -2px);
+  }
+  80% {
+    transform: rotate(-2.8deg) translate(3px, 3px);
+  }
+}
+
+@keyframes kk-portrait-shake-violent {
+  0%,
+  100% {
+    transform: rotate(-2deg) translate(0, 0) scale(1.02);
+  }
+  15% {
+    transform: rotate(5deg) translate(-8px, 5px) scale(1.03);
+  }
+  30% {
+    transform: rotate(-6deg) translate(9px, -4px) scale(1.04);
+  }
+  45% {
+    transform: rotate(4deg) translate(-7px, -6px) scale(1.02);
+  }
+  60% {
+    transform: rotate(-5deg) translate(8px, 6px) scale(1.04);
+  }
+  75% {
+    transform: rotate(6deg) translate(-9px, 3px) scale(1.03);
+  }
+  90% {
+    transform: rotate(-4deg) translate(6px, -5px) scale(1.02);
+  }
+}
