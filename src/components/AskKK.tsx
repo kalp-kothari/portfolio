@@ -1,9 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import {
-  formatSourceLabel,
   isAskKkConfigured,
   queryAskKk,
-  type AskKkSource,
 } from '../services/askKkClient';
 
 interface Entry {
@@ -11,7 +9,6 @@ interface Entry {
   who: 'user' | 'assistant' | 'error' | 'unconfigured';
   text: string;
   grounded?: boolean;
-  sources?: AskKkSource[];
 }
 
 const PROMPTS = [
@@ -49,7 +46,6 @@ export function AskKK() {
               : 'error',
         text: result.message,
         grounded: result.grounded,
-        sources: result.sources,
       },
     ]);
     setLoading(false);
@@ -70,10 +66,8 @@ export function AskKK() {
 
           <div className="ask-wrap">
             <p style={{ color: 'var(--ink-2)', fontSize: '0.97rem' }}>
-              This will eventually answer questions from my curated project notes, cite
-              sources, and say when it doesn&apos;t know.{' '}
-              {!configured &&
-                'Right now no backend endpoint is wired up, so it will not invent answers.'}
+              Ask about my projects, what I built, or where something is still a prototype.
+              It answers from my curated project notes and admits when it doesn&apos;t know.
             </p>
 
             <form className="ask-form" onSubmit={(e) => void handleSubmit(e)}>
@@ -131,18 +125,6 @@ export function AskKK() {
                     <p className={`ask-body ${entry.who === 'user' ? 'is-user' : ''}`}>
                       {entry.text}
                     </p>
-                    {entry.sources && entry.sources.length > 0 && (
-                      <div className="ask-sources" aria-label="Sources">
-                        {entry.sources.map((src, idx) => (
-                          <span
-                            key={`${src.source}-${src.section}-${idx}`}
-                            style={{ color: 'var(--ink-3)' }}
-                          >
-                            {formatSourceLabel(src)}
-                          </span>
-                        ))}
-                      </div>
-                    )}
                   </div>
                 ))}
               </div>

@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
-  formatSourceLabel,
   isAskKkConfigured,
   queryAskKk,
-  type AskKkSource,
 } from '../services/askKkClient';
 
 interface NoteEntry {
@@ -11,7 +9,6 @@ interface NoteEntry {
   kind: 'question' | 'answer' | 'error' | 'unconfigured';
   text: string;
   grounded?: boolean;
-  sources?: AskKkSource[];
 }
 
 const QUICK_PROMPTS = [
@@ -100,7 +97,6 @@ export function AskKkFloat() {
               : 'error',
         text: result.message,
         grounded: result.grounded,
-        sources: result.sources,
       },
     ]);
     setLoading(false);
@@ -202,18 +198,6 @@ export function AskKkFloat() {
                     </span>
                   )}
                   <p className="note-text">{entry.text}</p>
-                  {entry.sources && entry.sources.length > 0 && (
-                    <div className="note-sources" aria-label="Sources">
-                      {entry.sources.map((src, idx) => (
-                        <span
-                          key={`${src.source}-${src.section}-${idx}`}
-                          style={{ color: 'var(--ink-3)' }}
-                        >
-                          {formatSourceLabel(src)}
-                        </span>
-                      ))}
-                    </div>
-                  )}
                 </div>
               ))
             )}
