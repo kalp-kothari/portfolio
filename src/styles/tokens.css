@@ -1,0 +1,42 @@
+/* Restrained light/dark palette:
+ * Light: Porcelain (#F5F2EA), Champagne (#D6BD8A), Antique Gold (#A88B52), Graphite (#252822)
+ * Dark:  Midnight (#101820), Slate Navy (#202B36), Brushed Silver (#B8C0C8), Platinum (#E5E8EA)
+ */
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  --bg: light-dark(#f5f2ea, #101820);
+  --bg-soft: light-dark(#ede8dc, #18222c);
+  --surface: light-dark(#fbf9f4, #202b36);
+  --ink: light-dark(#252822, #e5e8ea);
+  --ink-2: light-dark(#4e5147, #b8c0c8);
+  --ink-3: light-dark(#6c6f64, #8b97a4);
+
+  /* Metallic accents used sparingly for underlines, active markers, and tiny highlights */
+  --accent: light-dark(#8b6f3b, #b8c0c8);
+  --accent-deep: light-dark(#6c5429, #e5e8ea);
+  --accent-tint: light-dark(rgba(214, 189, 138, 0.24), rgba(184, 192, 200, 0.1));
+
+  --border: light-dark(rgba(37, 40, 34, 0.12), rgba(229, 232, 234, 0.12));
+  --border-strong: light-dark(rgba(37, 40, 34, 0.24), rgba(229, 232, 234, 0.26));
+
+  /* Typography */
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing & Layout */
+  --max-width: 1120px;
+  --measure: 62ch;
+  --gutter: clamp(1.25rem, 4vw, 2.75rem);
+  --nav-height: 68px;
+  --radius: 4px;
+}
