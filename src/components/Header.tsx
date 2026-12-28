@@ -2,19 +2,29 @@ import { useEffect, useState } from 'react';
 import { PROFILE } from '../data/profile';
 import type { PaintDirection } from './ThemeTransition';
 
-const NAV_ITEMS = [
-  { href: '#work', label: 'Work' },
-  { href: '#about', label: 'About' },
-  { href: '#playground', label: 'Playground' },
-  { href: '#now', label: 'Now' },
-  { href: '#ask-kk', label: 'Ask KK' },
-  { href: '#contact', label: 'Contact' },
+export type FieldId = 'home' | 'work' | 'playground';
+
+const FIELD_TABS: { id: FieldId; label: string }[] = [
+  { id: 'home', label: 'Home' },
+  { id: 'work', label: 'Work & Browser' },
+  { id: 'playground', label: 'Playground' },
 ];
 
 type Scheme = 'light' | 'dark';
+type ThemeMode = 'system' | 'light' | 'dark';
 
 function getSystemScheme(): Scheme {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function getStoredMode(): ThemeMode {
+  try {
+    const saved = localStorage.getItem('color-scheme');
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {
+    // Ignore storage errors
+  }
+  return 'system';
 }
 
 function getRenderedScheme(): Scheme {
@@ -24,9 +34,19 @@ function getRenderedScheme(): Scheme {
   return getSystemScheme();
 }
 
-export function applyThemeScheme(target: Scheme) {
+export function applyThemeScheme(target: Scheme | 'system') {
   const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
   if (!meta) return;
+
+  if (target === 'system') {
+    try {
+      localStorage.removeItem('color-scheme');
+    } catch {
+      // Ignore storage errors
+    }
+    meta.content = 'light dark';
+    return;
+  }
 
   const system = getSystemScheme();
   if (target === system) {
@@ -47,56 +67,54 @@ export function applyThemeScheme(target: Scheme) {
 }
 
 interface HeaderProps {
+  activeField: FieldId;
+  onSelectField: (field: FieldId) => void;
   onBrandSecret?: () => void;
   onStartThemePaint?: (direction: PaintDirection) => void;
 }
 
-export function Header({ onBrandSecret, onStartThemePaint }: HeaderProps) {
+export function Header({
+  activeField,
+  onSelectField,
+  onBrandSecret,
+  onStartThemePaint,
+}: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [nameClicks, setNameClicks] = useState(0);
-  const [activeSection, setActiveSection] = useState<string>('');
+  const [themeMode, setThemeMode] = useState<ThemeMode>(getStoredMode);
+  const [systemScheme, setSystemScheme] = useState<Scheme>(getSystemScheme);
 
-  // Highlight whichever section is currently in view
+  // Stay synced with OS color-scheme changes and cross-tab localStorage updates
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return;
-    const ids = NAV_ITEMS.map((item) => item.href.slice(1));
-    const elements = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onMediaChange = (event: MediaQueryListEvent) => {
+      setSystemScheme(event.matches ? 'dark' : 'light');
+    };
+    mq.addEventListener('change', onMediaChange);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(`#${visible[0].target.id}`);
-        }
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] },
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
     const onStorage = (event: StorageEvent) => {
       if (event.key !== 'color-scheme') return;
       const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
       if (!meta) return;
-      meta.content =
-        event.newValue === 'light' || event.newValue === 'dark'
-          ? event.newValue
-          : 'light dark';
+      if (event.newValue === 'light' || event.newValue === 'dark') {
+        meta.content = event.newValue;
+        setThemeMode(event.newValue);
+      } else {
+        meta.content = 'light dark';
+        setThemeMode('system');
+      }
     };
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    return () => {
+      mq.removeEventListener('change', onMediaChange);
+      window.removeEventListener('storage', onStorage);
+    };
   }, []);
 
   const toggleTheme = () => {
     const current = getRenderedScheme();
     const target: Scheme = current === 'dark' ? 'light' : 'dark';
+    setThemeMode(target === systemScheme ? 'system' : target);
 
     if (onStartThemePaint) {
       onStartThemePaint(target === 'dark' ? 'to-dark' : 'to-light');
@@ -105,13 +123,30 @@ export function Header({ onBrandSecret, onStartThemePaint }: HeaderProps) {
     }
   };
 
+  const syncToSystem = () => {
+    const current = getRenderedScheme();
+    setThemeMode('system');
+    if (current !== systemScheme && onStartThemePaint) {
+      applyThemeScheme('system');
+      onStartThemePaint(systemScheme === 'dark' ? 'to-dark' : 'to-light');
+    } else {
+      applyThemeScheme('system');
+    }
+  };
+
+  const handleFieldClick = (field: FieldId) => {
+    onSelectField(field);
+    setMenuOpen(false);
+  };
+
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a
+        <button
+          type="button"
           className="site-name"
-          href="#top"
           onClick={() => {
+            onSelectField('home');
             const next = nameClicks + 1;
             if (next >= 5) {
               setNameClicks(0);
@@ -122,22 +157,33 @@ export function Header({ onBrandSecret, onStartThemePaint }: HeaderProps) {
           }}
         >
           {PROFILE.name}
-        </a>
+        </button>
 
-        <nav className="nav-desktop" aria-label="Primary">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className={activeSection === item.href ? 'is-active' : undefined}
-              aria-current={activeSection === item.href ? 'true' : undefined}
+        <nav className="nav-desktop" aria-label="Portfolio sections">
+          {FIELD_TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              className={`nav-tab-btn ${activeField === tab.id ? 'is-active' : ''}`}
+              aria-current={activeField === tab.id ? 'page' : undefined}
+              onClick={() => handleFieldClick(tab.id)}
             >
-              {item.label}
-            </a>
+              {tab.label}
+            </button>
           ))}
         </nav>
 
         <div className="header-actions">
+          <button
+            type="button"
+            className="theme-btn"
+            onClick={syncToSystem}
+            aria-pressed={themeMode === 'system'}
+            title={`Follow system theme (currently ${systemScheme})`}
+          >
+            <span>{themeMode === 'system' ? 'Auto ●' : 'Auto'}</span>
+          </button>
+
           <button
             type="button"
             className="theme-btn"
@@ -167,11 +213,16 @@ export function Header({ onBrandSecret, onStartThemePaint }: HeaderProps) {
         aria-label="Mobile"
       >
         <ul>
-          {NAV_ITEMS.map((item) => (
-            <li key={item.href}>
-              <a href={item.href} onClick={() => setMenuOpen(false)}>
-                {item.label}
-              </a>
+          {FIELD_TABS.map((tab) => (
+            <li key={tab.id}>
+              <button
+                type="button"
+                className={`mobile-tab-btn ${activeField === tab.id ? 'is-active' : ''}`}
+                aria-current={activeField === tab.id ? 'page' : undefined}
+                onClick={() => handleFieldClick(tab.id)}
+              >
+                {tab.label}
+              </button>
             </li>
           ))}
         </ul>

@@ -2,7 +2,11 @@ import { useState, type KeyboardEvent, type MouseEvent } from 'react';
 import { PROJECTS } from '../data/projects';
 import { ImageLightbox } from './ImageLightbox';
 
-export function Projects() {
+interface ProjectsProps {
+  onOpenInBrowser?: (projectId: string) => void;
+}
+
+export function Projects({ onOpenInBrowser }: ProjectsProps) {
   const [selectedId, setSelectedId] = useState(PROJECTS[0].id);
   const [lightbox, setLightbox] = useState<{ src: string; alt: string; caption: string } | null>(
     null,
@@ -73,6 +77,19 @@ export function Projects() {
             aria-labelledby={`tab-${active.id}`}
             aria-live="polite"
           >
+            {onOpenInBrowser && (
+              <div className="preview-top-bar">
+                <span className="preview-try-text">Try it out in here itself!</span>
+                <button
+                  type="button"
+                  className="btn btn-solid"
+                  onClick={() => onOpenInBrowser(active.id)}
+                >
+                  Open in-browser
+                </button>
+              </div>
+            )}
+
             {active.screenshot ? (
               <button
                 type="button"

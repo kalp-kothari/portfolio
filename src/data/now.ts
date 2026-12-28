@@ -3,7 +3,7 @@
 export const NOW_UPDATED = 'December 2026';
 
 export const NOW_ITEMS = [
-  'Rebuilding this portfolio so it actually feels like mine, with real screenshots and shorter, plainer writing.',
-  'Getting more comfortable with backend fundamentals — SQL schemas, validation boundaries, auth, and API tests.',
-  'Planning a small RAG backend for Ask KK over my curated project notes, with citations and honest "I don\'t know" answers.',
+  'Rebuilding this portfolio so it actually feels like mine, with real screenshots, an embedded browser, and playable experiments.',
+  'Working across frontend, backend, and AI — learning whatever tools a project needs rather than staying in one lane.',
+  'Iterating on Ask KK, the RAG assistant connected to my curated project notes.',
 ];

@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 
-export function Hero() {
+interface HeroProps {
+  onGoWork?: () => void;
+  onGoPlayground?: () => void;
+}
+
+export function Hero({ onGoWork, onGoPlayground }: HeroProps) {
   const [taps, setTaps] = useState(0);
   const [unhinged, setUnhinged] = useState(false);
   const resetTimerRef = useRef<number | undefined>(undefined);
@@ -48,22 +53,33 @@ export function Hero() {
           <h1 className="intro-title">Hi, I&apos;m Kalp.</h1>
           <p className="intro-copy">
             I&apos;m a second-year Computer Science (Data Science) student at SRMIST. I
-            learn by building small software — mostly backends and prototypes — and
-            figuring out why they break.
+            learn by building software across frontend, backend, and AI — picking up
+            whatever a project needs — and figuring out why things break.
           </p>
 
           <div className="intro-links">
-            <a className="btn btn-solid" href="#work">
-              See the projects ↓
-            </a>
+            <button
+              type="button"
+              className="btn btn-solid"
+              onClick={() => onGoWork?.()}
+            >
+              Work &amp; Browser →
+            </button>
+            <button
+              type="button"
+              className="link"
+              onClick={() => onGoPlayground?.()}
+            >
+              Playground →
+            </button>
             <a className="link" href="#contact">
-              Say hello →
+              Contact ↓
             </a>
           </div>
 
           <p className="intro-lately">
-            <strong>Lately:</strong> getting better at backend fundamentals and planning a
-            small Q&amp;A tool over my own project notes.
+            <strong>Lately:</strong> refining this portfolio, playing around with
+            interactive experiments, and improving Ask KK over my project notes.
           </p>
         </div>
 

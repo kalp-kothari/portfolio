@@ -139,16 +139,19 @@ digest = hash_data(config)  # key-order independent`,
     ],
   },
   {
-    id: 'bytebound',
-    name: 'BYTEBOUND',
-    shortNote: 'Tiny retro arcade game',
+    id: 'passgen',
+    name: 'passgen',
+    shortNote: 'Password generator & strength analyzer',
     description:
-      'A small browser arcade experiment ("Glitch Protocol") built with plain HTML, CSS, and JavaScript. Also featured in the Playground section below.',
-    role: 'Solo side experiment.',
-    stack: 'HTML · CSS · JavaScript',
-    screenshot: '/screenshots/bytebound.png',
-    screenshotAlt: 'Screenshot of BYTEBOUND retro arcade game',
-    links: [{ label: 'Source', href: 'https://github.com/kalp-kothari/bytebound' }],
+      'Kick Buttowski Password Forge — a client-side password generator and strength analyzer built as a playful standalone web tool.',
+    role: 'Solo project — built and deployed on Vercel.',
+    stack: 'TypeScript · Vite · Vercel',
+    screenshot: '/screenshots/passgen.png',
+    screenshotAlt: 'Screenshot of passgen — Kick Buttowski Password Forge',
+    links: [
+      { label: 'Live site', href: 'https://passgen-kick.vercel.app/' },
+      { label: 'Source', href: 'https://github.com/kalp-kothari/passgen' },
+    ],
   },
 ];
 
@@ -164,22 +167,15 @@ export const PLAYGROUND_EXPERIMENTS: Experiment[] = [
   {
     name: 'BYTEBOUND',
     note: 'A tiny retro arcade game written in vanilla JS, built just to tinker with game-loop state.',
-    href: 'https://github.com/kalp-kothari/bytebound',
+    href: 'https://kalp-kothari.github.io/bytebound/',
     screenshot: '/screenshots/bytebound.png',
     screenshotAlt: 'Screenshot of BYTEBOUND',
   },
   {
     name: 'ConnectFour',
-    note: 'Plain JavaScript Connect Four focused on clean turn state and win detection.',
+    note: 'Two-player Connect Four built with React, Vite, and plain CSS — 7×6 board, 4-direction win/draw detection, session scores, and keyboard-accessible columns.',
     href: 'https://connect-four-xi-vert.vercel.app',
     screenshot: '/screenshots/connectfour.png',
     screenshotAlt: 'Screenshot of ConnectFour',
-  },
-  {
-    name: 'passgen',
-    note: 'Kick Buttowski Password Forge — a client-side password generator and strength analyzer.',
-    href: 'https://passgen-kick.vercel.app/',
-    screenshot: '/screenshots/passgen.png',
-    screenshotAlt: 'Screenshot of passgen — Kick Buttowski Password Forge',
   },
 ];

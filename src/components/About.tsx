@@ -15,10 +15,11 @@ export function About() {
               KTR, currently in my second year.
             </p>
             <p>
-              I prefer building things small enough that I can understand how every part
-              connects — from the form someone clicks to the database row that changes. When
-              I use AI assistance while building or exploring an idea, I try to say so
-              plainly instead of pretending otherwise.
+              I&apos;m a software developer who works across frontend, backend, and AI —
+              comfortable jumping into whatever a project needs and learning new tools as I
+              go. I like building things small enough that I can understand how every part
+              connects. When I use AI assistance while building or exploring an idea, I try
+              to say so plainly instead of pretending otherwise.
             </p>
             <p>
               Outside coursework and coding, I like tinkering with small side ideas and
